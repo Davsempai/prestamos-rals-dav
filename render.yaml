@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: prestamos-rals-dav
+    env: node
+    buildCommand: corepack enable && pnpm install
+    startCommand: pnpm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20

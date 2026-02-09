@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Préstamos Rals ↔ Dav | Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <h1>Ledger</h1>
+      </div>
+      <p class="tagline">Rals ↔ Dav · Préstamos on-chain</p>
+    </header>
+
+    <section class="card card-resumen">
+      <h2 class="card-title">Resumen</h2>
+      <div class="resumen-grid">
+        <div class="stat stat-rals">
+          <span class="stat-label">Rals → Dav</span>
+          <span class="stat-value" id="rals-debe-dav">0.00 €</span>
+        </div>
+        <div class="stat stat-dav">
+          <span class="stat-label">Dav → Rals</span>
+          <span class="stat-value" id="dav-debe-rals">0.00 €</span>
+        </div>
+        <div class="stat stat-saldo">
+          <span class="stat-label">Saldo</span>
+          <span class="stat-value" id="saldo">0.00 €</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-form">
+      <h2 class="card-title">Nuevo préstamo</h2>
+      <form id="form-prestamo" class="form">
+        <div class="form-row">
+          <label>Quién presta</label>
+          <select name="quien_presta" required>
+            <option value="rals">Rals</option>
+            <option value="dav">Dav</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Quién recibe</label>
+          <select name="quien_recibe" required>
+            <option value="dav">Dav</option>
+            <option value="rals">Rals</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Monto (€)</label>
+          <input type="number" name="monto" step="0.01" min="0.01" placeholder="0.00" required>
+        </div>
+        <div class="form-row">
+          <label>Concepto (opcional)</label>
+          <input type="text" name="concepto" placeholder="Ej: cena, gasolina...">
+        </div>
+        <button type="submit" class="btn btn-primary">Registrar préstamo</button>
+      </form>
+    </section>
+
+    <section class="card card-list">
+      <h2 class="card-title">Historial</h2>
+      <div id="lista-prestamos" class="lista-prestamos">
+        <p class="empty" id="empty-msg">Cargando...</p>
+      </div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
