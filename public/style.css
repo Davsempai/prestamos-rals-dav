@@ -221,6 +221,86 @@ body {
   font-family: var(--font-mono);
 }
 
+.monto-token-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.monto-token-row input {
+  flex: 1;
+  min-width: 100px;
+}
+
+.token-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.token-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-input);
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.token-btn:hover {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.15);
+}
+
+.token-btn.selected {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.3);
+  background: rgba(0, 212, 255, 0.08);
+}
+
+.token-btn svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.token-icon {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.token-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.stat-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.stat-token-icon .token-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.saldo-quien {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
 /* Buttons */
 .btn {
   font-family: var(--font);
@@ -327,6 +407,14 @@ body {
   font-family: var(--font-mono);
   font-weight: 600;
   color: var(--cyan);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.prestamo-item .monto .monto-token {
+  display: inline-flex;
+  align-items: center;
 }
 
 .prestamo-item .info .fecha {

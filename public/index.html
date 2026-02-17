@@ -25,15 +25,15 @@
       <div class="resumen-grid">
         <div class="stat stat-rals">
           <span class="stat-label">Rals → Dav</span>
-          <span class="stat-value" id="rals-debe-dav">0.00 €</span>
+          <span class="stat-value" id="rals-debe-dav"><span class="stat-num">0.00</span> <span class="stat-token-icon" id="resumen-token-icon"></span></span>
         </div>
         <div class="stat stat-dav">
           <span class="stat-label">Dav → Rals</span>
-          <span class="stat-value" id="dav-debe-rals">0.00 €</span>
+          <span class="stat-value" id="dav-debe-rals"><span class="stat-num">0.00</span> <span class="stat-token-icon" id="resumen-token-icon-2"></span></span>
         </div>
         <div class="stat stat-saldo">
           <span class="stat-label">Saldo</span>
-          <span class="stat-value" id="saldo">0.00 €</span>
+          <span class="stat-value" id="saldo"><span class="stat-num">0.00</span> <span class="stat-token-icon" id="resumen-token-icon-3"></span> <span class="saldo-quien" id="saldo-quien"></span></span>
         </div>
       </div>
     </section>
@@ -56,8 +56,11 @@
           </select>
         </div>
         <div class="form-row">
-          <label>Monto (€)</label>
-          <input type="number" name="monto" step="0.01" min="0.01" placeholder="0.00" required>
+          <label>Monto</label>
+          <div class="monto-token-row">
+            <input type="number" name="monto" step="0.01" min="0.01" placeholder="0.00" required>
+            <div class="token-selector" id="token-selector" role="group" aria-label="Tipo de token"></div>
+          </div>
         </div>
         <div class="form-row">
           <label>Concepto (opcional)</label>

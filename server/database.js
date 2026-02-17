@@ -22,6 +22,7 @@ const SCHEMA = `
     quien_presta TEXT NOT NULL CHECK(quien_presta IN ('rals', 'dav')),
     quien_recibe TEXT NOT NULL CHECK(quien_recibe IN ('rals', 'dav')),
     monto REAL NOT NULL,
+    token TEXT NOT NULL DEFAULT 'usdt',
     concepto TEXT,
     fecha TEXT NOT NULL DEFAULT (date('now')),
     pagado INTEGER NOT NULL DEFAULT 0,
@@ -39,6 +40,7 @@ async function init() {
         quien_presta TEXT NOT NULL CHECK(quien_presta IN ('rals', 'dav')),
         quien_recibe TEXT NOT NULL CHECK(quien_recibe IN ('rals', 'dav')),
         monto REAL NOT NULL,
+        token TEXT NOT NULL DEFAULT 'usdt',
         concepto TEXT,
         fecha TEXT NOT NULL DEFAULT (date('now')),
         pagado INTEGER NOT NULL DEFAULT 0,
@@ -47,15 +49,33 @@ async function init() {
       { sql: 'CREATE INDEX IF NOT EXISTS idx_prestamos_fecha ON prestamos(fecha)' },
       { sql: 'CREATE INDEX IF NOT EXISTS idx_prestamos_quien ON prestamos(quien_presta, quien_recibe)' }
     ], 'write');
+    await addTokenColumnIfNeeded();
   } else {
     dbSync.exec(SCHEMA);
+    addTokenColumnIfNeededSync();
+  }
+}
+
+async function addTokenColumnIfNeeded() {
+  if (!useTurso) return;
+  const r = await client.execute("SELECT name FROM pragma_table_info('prestamos') WHERE name = 'token'");
+  if (r.rows.length === 0) {
+    await client.execute("ALTER TABLE prestamos ADD COLUMN token TEXT NOT NULL DEFAULT 'usdt'");
+  }
+}
+
+function addTokenColumnIfNeededSync() {
+  if (useTurso) return;
+  const row = dbSync.prepare("SELECT name FROM pragma_table_info('prestamos') WHERE name = 'token'").get();
+  if (!row) {
+    dbSync.exec("ALTER TABLE prestamos ADD COLUMN token TEXT NOT NULL DEFAULT 'usdt'");
   }
 }
 
 async function listarPrestamos() {
   if (useTurso) {
     const r = await client.execute(`
-      SELECT id, quien_presta, quien_recibe, monto, concepto, fecha, pagado, creado_en
+      SELECT id, quien_presta, quien_recibe, monto, COALESCE(token, 'usdt') as token, concepto, fecha, pagado, creado_en
       FROM prestamos
       ORDER BY creado_en DESC
     `);
@@ -64,6 +84,7 @@ async function listarPrestamos() {
       quien_presta: row.quien_presta,
       quien_recibe: row.quien_recibe,
       monto: row.monto,
+      token: row.token || 'usdt',
       concepto: row.concepto,
       fecha: row.fecha,
       pagado: row.pagado,
@@ -71,33 +92,34 @@ async function listarPrestamos() {
     }));
   }
   const stmt = dbSync.prepare(`
-    SELECT id, quien_presta, quien_recibe, monto, concepto, fecha, pagado, creado_en
+    SELECT id, quien_presta, quien_recibe, monto, COALESCE(token, 'usdt') as token, concepto, fecha, pagado, creado_en
     FROM prestamos
     ORDER BY creado_en DESC
   `);
   return stmt.all();
 }
 
-async function crearPrestamo({ quien_presta, quien_recibe, monto, concepto }) {
+async function crearPrestamo({ quien_presta, quien_recibe, monto, token, concepto }) {
   const m = Number(monto);
+  const t = (token && ['usdt', 'ton', 'trx', 'btc', 'eth'].includes(String(token).toLowerCase())) ? String(token).toLowerCase() : 'usdt';
   const c = concepto || '';
   const fecha = new Date().toISOString().slice(0, 10);
 
   if (useTurso) {
     const r = await client.execute({
-      sql: `INSERT INTO prestamos (quien_presta, quien_recibe, monto, concepto)
-            VALUES (?, ?, ?, ?)`,
-      args: [quien_presta, quien_recibe, m, c]
+      sql: `INSERT INTO prestamos (quien_presta, quien_recibe, monto, token, concepto)
+            VALUES (?, ?, ?, ?, ?)`,
+      args: [quien_presta, quien_recibe, m, t, c]
     });
     const id = r.lastInsertRowid != null ? Number(r.lastInsertRowid) : null;
-    return { id, quien_presta, quien_recibe, monto: m, concepto: c, fecha, pagado: 0 };
+    return { id, quien_presta, quien_recibe, monto: m, token: t, concepto: c, fecha, pagado: 0 };
   }
   const stmt = dbSync.prepare(`
-    INSERT INTO prestamos (quien_presta, quien_recibe, monto, concepto)
-    VALUES (?, ?, ?, ?)
+    INSERT INTO prestamos (quien_presta, quien_recibe, monto, token, concepto)
+    VALUES (?, ?, ?, ?, ?)
   `);
-  const result = stmt.run(quien_presta, quien_recibe, m, c);
-  return { id: result.lastInsertRowid, quien_presta, quien_recibe, monto: m, concepto: c, fecha, pagado: 0 };
+  const result = stmt.run(quien_presta, quien_recibe, m, t, c);
+  return { id: result.lastInsertRowid, quien_presta, quien_recibe, monto: m, token: t, concepto: c, fecha, pagado: 0 };
 }
 
 async function marcarPagado(id) {

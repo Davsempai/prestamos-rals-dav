@@ -30,7 +30,7 @@ app.get('/api/resumen', async (req, res) => {
 
 app.post('/api/prestamos', async (req, res) => {
   try {
-    const { quien_presta, quien_recibe, monto, concepto } = req.body;
+    const { quien_presta, quien_recibe, monto, token, concepto } = req.body;
     if (!quien_presta || !quien_recibe || monto == null) {
       return res.status(400).json({ error: 'Faltan quien_presta, quien_recibe o monto' });
     }
@@ -40,7 +40,7 @@ app.post('/api/prestamos', async (req, res) => {
     if (quien_presta === quien_recibe) {
       return res.status(400).json({ error: 'No puede prestarse a sí mismo' });
     }
-    const prestamo = await db.crearPrestamo({ quien_presta, quien_recibe, monto, concepto });
+    const prestamo = await db.crearPrestamo({ quien_presta, quien_recibe, monto, token, concepto });
     res.status(201).json(prestamo);
   } catch (e) {
     res.status(500).json({ error: e.message });
