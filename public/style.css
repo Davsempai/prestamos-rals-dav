@@ -265,10 +265,12 @@ body {
   background: rgba(0, 212, 255, 0.08);
 }
 
-.token-btn svg {
+.token-btn-img,
+.token-btn .token-btn-img {
   width: 24px;
   height: 24px;
   display: block;
+  object-fit: contain;
 }
 
 .token-icon {
@@ -277,10 +279,11 @@ body {
   vertical-align: middle;
 }
 
-.token-icon svg {
+.token-icon-img {
   width: 22px;
   height: 22px;
   display: block;
+  object-fit: contain;
 }
 
 .stat-value {
@@ -290,7 +293,7 @@ body {
   flex-wrap: wrap;
 }
 
-.stat-token-icon .token-icon svg {
+.stat-token-icon .token-icon-img {
   width: 24px;
   height: 24px;
 }
